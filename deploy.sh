@@ -1,6 +1,6 @@
 #!/bin/sh
-# deploy.sh — run on VPS after pulling code, before `docker compose up`.
-# Builds the new image, prepares static assets, then restarts services
+# deploy.sh — run on VPS after pulling code.
+# Pulls the new image, restarts the web service, waits until it is healthy
 # and purges Cloudflare cache for JS files (avoids stale vimNav.js).
 set -e
 
@@ -10,16 +10,11 @@ set -e
 echo "==> Pulling new image from GHCR..."
 docker compose pull web
 
-echo "==> Running pre-start tasks..."
-docker compose run --rm web sh -c "
-  python manage.py migrate --noinput &&
-  python manage.py compress --force &&
-  python manage.py collectstatic --noinput &&
-  python manage.py compilemessages
-"
-
+# entrypoint.sh runs the migrations and prepares translations and static files at
+# every start. --wait returns once the app is healthy, so the cache is purged only
+# after the new static files are in place.
 echo "==> Restarting web service..."
-docker compose up -d --no-deps web
+docker compose up -d --no-deps --wait web
 
 echo "==> Purging Cloudflare static JS cache..."
 curl -X POST "https://api.cloudflare.com/client/v4/zones/${CF_ZONE_ID}/purge_cache" \

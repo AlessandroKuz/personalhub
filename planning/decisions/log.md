@@ -147,3 +147,15 @@ Technical decisions made before 2026-12-28 are in the
   server.
 - **Affects:** `Dockerfile`, `entrypoint.sh`. The image grows by about 23 MB.
 - **Revisit if:** the size of the image becomes a problem.
+
+## D-015 | 2026-12-28 | supersedes: none
+- **Question:** `deploy.sh` never gets past its pre-start tasks, because `entrypoint.sh`
+  ignores the command it is given and starts the web server instead. How do we fix it?
+- **Decision:** Remove that step, and wait until the app is healthy before purging the
+  Cloudflare cache.
+- **Reason:** `entrypoint.sh` already does the same tasks at every start.
+- **Rejected:** Keeping the step and bypassing `entrypoint.sh`, which would do the same
+  work twice.
+- **Affects:** `deploy.sh`. Tested with fake commands and a dry run on staging, not on
+  the server.
+- **Revisit if:** the startup tasks move out of `entrypoint.sh`.
