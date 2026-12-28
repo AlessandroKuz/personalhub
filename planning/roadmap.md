@@ -6,7 +6,7 @@ The order of work. The detailed backlog stays in `TODO.md`.
 - Contact form, as the trial of the workflow (D-004)
 
 ## Next
-- Browser library and GitHub Actions updates, then staging and deployment
+- Build the Docker image, test on staging and deploy
 
 ## Later
 - Move the documentation to Zensical (see `TODO.md`)
