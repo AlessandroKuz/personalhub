@@ -10,7 +10,8 @@ echo "==> Running database migrations..."
 python manage.py migrate --noinput
 
 echo "==> Compiling translation messages..."
-python manage.py compilemessages
+# Only this project's languages: the installed packages ship theirs already compiled.
+python manage.py compilemessages --ignore=.venv
 
 echo "==> Compressing SCSS and JS assets (offline compression)..."
 # compress must run BEFORE collectstatic.

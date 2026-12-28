@@ -117,6 +117,8 @@ Legend:
       - `partials/_contact_form.html` — form + inline validation errors
       - `partials/_contact_success.html` — post-submit confirmation
 - [ ] Email sending — console backend in dev, SMTP in prod (`.env` controlled)
+- [ ] Replace the `EMAIL_*` server settings with `MAILERS` in `base.py`, `dev.py` and
+      `test.py` (deprecated since Django 6.1, removed in Django 2028)
 - [ ] cal.com scheduling embed / link
 - [ ] Social links — GitHub, LinkedIn, YouTube
 
@@ -263,6 +265,9 @@ Legend:
       page architecture decision (home = primary, others = expanded)
 - [x] `mkdocs.yml` — add `repo_url` + `repo_name` once repo is public
 - [x] Cloudflare Pages for docs.alessandrokuz.com
+- [ ] Move from MkDocs Material to Zensical, with a native `zensical.toml`
+      instead of the old `mkdocs.yml` that Zensical still supports
+      (also update the dev dependency, `just docs` recipes and Cloudflare Pages build)
 
 ---
 

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n static %}
 
 {% block content %}
   <section class="d-flex align-items-center custom-page-section" aria-labelledby="error-heading">
@@ -44,3 +44,7 @@
     </div>
   </section>
 {% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/goBack.js' %}" defer></script>
+{% endblock extra_js %}

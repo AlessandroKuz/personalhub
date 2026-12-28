@@ -72,3 +72,6 @@ htmlcov/
 *.egg
 *.egg-info/
 .eggs/
+
+# Local rules, only for this machine
+CLAUDE.local.md
