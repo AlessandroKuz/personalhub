@@ -81,4 +81,10 @@ assets/
 
 # Submodules
 design-system/
+
+# Agent workflow files
+.claude/
+.specify/
+specs/
+planning/
 # docs/  # already ignored above

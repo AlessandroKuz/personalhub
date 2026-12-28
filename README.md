@@ -2,10 +2,10 @@
 
 > *"A clean, fast, server-rendered personal portfolio built for performance and clarity."*
 
-[![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)](https://python.org)
-[![Django](https://img.shields.io/badge/Django-6.0-092E20?logo=django&logoColor=white)](https://djangoproject.com)
+[![Python](https://img.shields.io/badge/Python-3.15-3776AB?logo=python&logoColor=white)](https://python.org)
+[![Django](https://img.shields.io/badge/Django-6.1-092E20?logo=django&logoColor=white)](https://djangoproject.com)
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap&logoColor=white)](https://getbootstrap.com)
-[![HTMX](https://img.shields.io/badge/HTMX-2.0-3D72D7)](https://htmx.org)
+[![HTMX](https://img.shields.io/badge/HTMX-4.0-3D72D7)](https://htmx.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](/LICENSE.md)
 [![Live](https://img.shields.io/badge/Live-alessandrokuz.com-success)](https://alessandrokuz.com)
 
@@ -122,9 +122,11 @@ Staging uses a dedicated `.env.staging` — copy from `.env` and adjust as neede
 ### Production
 
 ```bash
-docker compose up -d --build
-docker compose exec web uv run python manage.py migrate
+docker compose up -d   # first start
+./deploy.sh            # update to the latest published image
 ```
+
+Migrations, translations and static files are handled at every start by `entrypoint.sh`.
 
 Stack: Django/Uvicorn + PostgreSQL + Caddy (auto TLS via Let's Encrypt and Cloudflare origin certs). Hosted on a Hetzner VPS. Home server option in `docs/infrastructure/hosting.md` if you prefer a zero-cost setup.
 

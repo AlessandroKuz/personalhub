@@ -4,15 +4,17 @@
 # We use a separate stage so that uv itself and any build-time system packages
 # never end up in the final production image.
 # =============================================================================
-FROM ghcr.io/astral-sh/uv:python3.14-trixie-slim AS builder
+FROM ghcr.io/astral-sh/uv:python3.15-trixie-slim AS builder
 
-# PYTHONDONTWRITEBYTECODE: Prevents Python from writing .pyc bytecode files.
-# We don't need them in a container — they'd just add layer weight.
+# PYTHONDONTWRITEBYTECODE: Prevents Python from writing .pyc bytecode files at runtime.
+# UV_COMPILE_BYTECODE: Compiles the installed packages once, at build time. Without
+# this, every Python start compiles Django again, which slows down each startup step.
 # PYTHONUNBUFFERED: Forces stdout/stderr to be unbuffered. Without this,
 # your print() calls and log output may not appear in `docker logs` immediately,
 # which makes debugging painful.
 ENV PYTHONDONTWRITEBYTECODE=1 \
-  PYTHONUNBUFFERED=1
+  PYTHONUNBUFFERED=1 \
+  UV_COMPILE_BYTECODE=1
 
 WORKDIR /app
 
@@ -51,7 +53,7 @@ RUN uv sync --frozen --no-dev
 # Purpose: A clean, minimal image that only contains what's needed to RUN
 # the application. Build tools, uv itself, and temporary files are left behind.
 # =============================================================================
-FROM python:3.14-slim-trixie AS runtime
+FROM python:3.15-slim-trixie AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
   PYTHONUNBUFFERED=1 \

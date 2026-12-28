@@ -71,7 +71,6 @@ SECURE_CSP = {
         CSP.NONCE,
         "https://cdn.jsdelivr.net",
         "https://fonts.googleapis.com",
-        "'sha256-faU7yAF8NxuMTNEwVmBz+VcYeIoBQ2EMHW3WaVxCvnk='",
     ],
     "img-src": [CSP.SELF, "data:"],
     "connect-src": [CSP.SELF, "https://cdn.jsdelivr.net"],
