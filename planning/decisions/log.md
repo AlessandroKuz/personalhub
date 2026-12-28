@@ -124,3 +124,14 @@ Technical decisions made before 2026-12-28 are in the
 - **Affects:** `SECURE_CSP` in `config/settings/prod.py`. Checked in a browser with
   production settings, not by an automated test.
 - **Revisit if:** we go back to HTMX 2.
+
+## D-013 | 2026-12-28 | supersedes: none
+- **Question:** `AGENTS.md` and `CLAUDE.md` must never get out of sync. How?
+- **Decision:** `AGENTS.md` is the only file with content. `CLAUDE.md` holds one line
+  that imports it. The working rules, and the change from D-006, are now in `AGENTS.md`.
+- **Reason:** With one source there is nothing to keep in sync, and every coding agent
+  gets the same rules.
+- **Rejected:** A symlink, because git on Windows checks it out as a plain text file
+  unless symlinks are enabled. Two full copies, because they drift apart.
+- **Affects:** `AGENTS.md`, `CLAUDE.md`
+- **Revisit if:** every tool we use reads `AGENTS.md` directly.
