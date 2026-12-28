@@ -52,7 +52,7 @@ also need the feature used in the running app, with a screenshot. Anything not
 checked MUST be reported as not checked.
 
 ## Technical Constraints
-- Stack: Python 3.15, Django 6.1 (async views), HTMX 2.0, Bootstrap 5.3 with
+- Stack: Python 3.15, Django 6.1 (async views), HTMX 4.0, Bootstrap 5.3 with
   SCSS, PostgreSQL in production, SQLite in development
 - Dependency direction: [e.g. web -> services -> domain], enforced by import rules.
 - Data from outside the system MUST be validated where it enters.
@@ -101,4 +101,4 @@ steps 1 to 5. Principles IV to VII still apply.
   removed or redefined principles, MINOR for additions, PATCH for wording.
 - Every feature review and retro checks compliance.
 
-**Version**: 1.0.1 | **Ratified**: 2026-12-28 | **Last Amended**: 2026-12-28
+**Version**: 1.0.2 | **Ratified**: 2026-12-28 | **Last Amended**: 2026-12-28

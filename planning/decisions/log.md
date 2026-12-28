@@ -89,3 +89,15 @@ Technical decisions made before 2026-12-28 are in the
 - **Affects:** `.python-version`, `pyproject.toml`, `uv.lock`, `Dockerfile`, CI, README,
   `AGENTS.md`, the constitution
 - **Revisit if:** the Docker image or staging fails on 3.15. Neither was tested yet.
+
+## D-010 | 2026-12-28 | supersedes: none
+- **Question:** Do we move from HTMX 2 to HTMX 4?
+- **Decision:** Yes, to 4.0.2, before any feature uses it. This changes the stack line
+  of the constitution, which becomes version 1.0.2.
+- **Reason:** No template or script uses HTMX yet, so there is nothing to migrate.
+  Version 4 changes how attributes are inherited, so code written for version 2 could
+  need changes later.
+- **Rejected:** Updating to 2.0.11 and migrating later.
+- **Affects:** `templates/base.html`, `AGENTS.md`, the constitution, the contact form
+- **Revisit if:** the contact form needs something that `django-htmx` does not support
+  in version 4 yet.

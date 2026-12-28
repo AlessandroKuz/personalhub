@@ -1,7 +1,7 @@
 # PersonalHub: Agent Instructions
 
 ## Project
-Django 6.1 SSR portfolio. Python 3.15, uv, just. Bootstrap 5.3 SCSS + custom CSS tokens. HTMX 2.0. 5 languages (EN/IT/ES/DE/UK). PostgreSQL prod, SQLite dev.
+Django 6.1 SSR portfolio. Python 3.15, uv, just. Bootstrap 5.3 SCSS + custom CSS tokens. HTMX 4.0. 5 languages (EN/IT/ES/DE/UK). PostgreSQL prod, SQLite dev.
 
 ## Commands
 - `just install`: uv sync
