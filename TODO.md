@@ -117,6 +117,8 @@ Legend:
       - `partials/_contact_form.html` — form + inline validation errors
       - `partials/_contact_success.html` — post-submit confirmation
 - [ ] Email sending — console backend in dev, SMTP in prod (`.env` controlled)
+- [ ] Replace the `EMAIL_*` server settings with `MAILERS` in `base.py`, `dev.py` and
+      `test.py` (deprecated since Django 6.1, removed in Django 2028)
 - [ ] cal.com scheduling embed / link
 - [ ] Social links — GitHub, LinkedIn, YouTube
 
