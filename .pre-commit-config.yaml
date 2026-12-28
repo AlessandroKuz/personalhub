@@ -28,6 +28,7 @@ repos:
         name: djhtml (django/jinja templates)
         entry: djhtml -t 2
         language: python
+        additional_dependencies: [djhtml==3.0.11] # keep in step with uv.lock
         types: [html]
 
   # --- Keep uv.lock in sync with pyproject.toml ---
