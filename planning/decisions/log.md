@@ -113,3 +113,14 @@ Technical decisions made before 2026-12-28 are in the
 - **Rejected:** Allowing inline handlers in the policy.
 - **Affects:** The error pages and the "coming soon" pages
 - **Revisit if:** the policy is also turned on in development.
+
+## D-012 | 2026-12-28 | supersedes: none
+- **Question:** Does the production security policy still need its exception for one
+  inline style?
+- **Decision:** No, remove it.
+- **Reason:** It matched the style that HTMX 2 added to the page. HTMX 4 does not add an
+  inline style.
+- **Rejected:** Keeping it, which would allow something nothing uses.
+- **Affects:** `SECURE_CSP` in `config/settings/prod.py`. Checked in a browser with
+  production settings, not by an automated test.
+- **Revisit if:** we go back to HTMX 2.
