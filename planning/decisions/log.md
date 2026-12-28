@@ -101,3 +101,15 @@ Technical decisions made before 2026-12-28 are in the
 - **Affects:** `templates/base.html`, `AGENTS.md`, the constitution, the contact form
 - **Revisit if:** the contact form needs something that `django-htmx` does not support
   in version 4 yet.
+
+## D-011 | 2026-12-28 | supersedes: none
+- **Question:** The "Go back" and "Try again" buttons do nothing in production, because
+  the security policy blocks inline click handlers. How do we fix them?
+- **Decision:** Move the click code to `static/js/goBack.js`. `500.html` keeps its own
+  small script with the nonce, because it must work without static files. A test
+  rejects inline handlers in any template.
+- **Reason:** The policy stays as strict as it is, and the test covers what development
+  does not show.
+- **Rejected:** Allowing inline handlers in the policy.
+- **Affects:** The error pages and the "coming soon" pages
+- **Revisit if:** the policy is also turned on in development.

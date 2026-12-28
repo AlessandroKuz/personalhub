@@ -221,7 +221,7 @@ if static files / whitenoise are unavailable.
 
     {# ── Actions ── #}
       <div class="d-flex flex-wrap gap-3 fade-up fade-up-4">
-        <button type="button" onclick="window.location.reload()" class="btn btn-primary">
+        <button type="button" id="reload-page" class="btn btn-primary">
           <i class="bi bi-arrow-clockwise me-2" aria-hidden="true"></i>{% trans "Try again" %}
         </button>
         <a href="/" class="btn btn-ghost">
@@ -230,6 +230,13 @@ if static files / whitenoise are unavailable.
       </div>
 
     </div>
+
+  {# ── Try again button - inline because this page must not need static files ── #}
+    <script nonce="{{ csp_nonce }}">
+      document.getElementById("reload-page").addEventListener("click", function () {
+        window.location.reload();
+      });
+    </script>
 
   {# ── Bootstrap JS - minimal, only for potential future use ── #}
     <script
