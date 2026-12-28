@@ -122,9 +122,11 @@ Staging uses a dedicated `.env.staging` — copy from `.env` and adjust as neede
 ### Production
 
 ```bash
-docker compose up -d --build
-docker compose exec web uv run python manage.py migrate
+docker compose up -d   # first start
+./deploy.sh            # update to the latest published image
 ```
+
+Migrations, translations and static files are handled at every start by `entrypoint.sh`.
 
 Stack: Django/Uvicorn + PostgreSQL + Caddy (auto TLS via Let's Encrypt and Cloudflare origin certs). Hosted on a Hetzner VPS. Home server option in `docs/infrastructure/hosting.md` if you prefer a zero-cost setup.
 
