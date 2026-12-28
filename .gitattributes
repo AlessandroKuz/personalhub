@@ -1,0 +1,2 @@
+# Bash scripts must keep LF endings on Windows checkouts
+.specify/**/*.sh text eol=lf

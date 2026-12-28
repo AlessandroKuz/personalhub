@@ -1,0 +1,80 @@
+# Decision log
+
+Every decision, newest last. Entries are never rewritten: a new entry supersedes an
+old one. This file is public, so nothing private goes in it.
+
+Technical decisions made before 2026-12-28 are in the
+[docs repo](https://github.com/AlessandroKuz/personalhub-docs/blob/main/docs/decisions.md).
+
+## D-001 | 2026-12-28 | supersedes: none
+- **Question:** How should coding agents work in this project?
+- **Decision:** Trial the approved constitution and project rules here, with Spec Kit
+  1.5.0, speckit-superpowers-bridge 1.4.0, Superpowers and the `grilling` skill
+  (mattpocock/skills, commit 558baad).
+- **Reason:** The user decides what matters, and widely used tools are preferred to
+  custom ones.
+- **Rejected:** SpecKit Grill Me (too young), the whole mattpocock suite (overlaps).
+- **Affects:** `.specify/`, `.claude/skills/`, `CLAUDE.md`
+- **Revisit if:** the trial feature shows that a step costs more than it gives.
+
+## D-002 | 2026-12-28 | supersedes: none
+- **Question:** Where do the decision log and project documents live?
+- **Decision:** In `planning/`, in this repo.
+- **Reason:** `docs/` is a separate repo, so each decision would need commits in two
+  repos.
+- **Rejected:** The `docs/` submodule.
+- **Affects:** Paths in the constitution and `CLAUDE.md`
+- **Revisit if:** the documentation moves into this repo.
+
+## D-003 | 2026-12-28 | supersedes: none
+- **Question:** May the constitution, specs and decision log be public?
+- **Decision:** Yes, as long as nothing private goes in them.
+- **Reason:** The repo is public and these files belong with the code.
+- **Rejected:** Keeping them out of git.
+- **Affects:** `planning/`, `specs/`, `.specify/`
+- **Revisit if:** a decision depends on private information.
+
+## D-004 | 2026-12-28 | supersedes: none
+- **Question:** Which feature tries out the workflow?
+- **Decision:** The contact form: fields, validation and email sending. No cal.com
+  embed.
+- **Reason:** It is already planned, and it raises real questions about errors, spam
+  and personal data.
+- **Rejected:** Unique page titles and descriptions (too small to test the workflow).
+- **Affects:** `/contact/`
+- **Revisit if:** grilling shows it is too large for a trial.
+
+## D-005 | 2026-12-28 | supersedes: none
+- **Question:** The constitution lists quality gates the project does not have. What
+  now?
+- **Decision:** Exception until after the trial. Import rules and the secret scan do
+  not exist yet. `ty` is installed but run by hand, not by a hook or CI.
+- **Reason:** Try the workflow first, then automate the gates.
+- **Rejected:** Adding every gate before the trial.
+- **Affects:** Quality Gates in the constitution
+- **Revisit if:** the trial is finished.
+
+## D-006 | 2026-12-28 | supersedes: none
+- **Question:** `AGENTS.md` tells agents to update it on their own. Does that stand?
+- **Decision:** No. Agents propose the addition and wait for approval.
+- **Reason:** It conflicts with "The user decides".
+- **Rejected:** Leaving both rules in place.
+- **Affects:** `CLAUDE.md`
+- **Revisit if:** asking for each addition becomes a burden.
+
+## D-007 | 2026-12-28 | supersedes: none
+- **Question:** How do we fix the error 500 on the development server?
+- **Decision:** Add Django's `static` context processor in `config/settings/base.py`.
+- **Reason:** `base.html` uses `{{ STATIC_URL }}`, which was empty in development.
+- **Rejected:** Going back to `{% static %}`, which would undo a staging fix (00ad036).
+- **Affects:** All environments. Not checked on staging yet.
+- **Revisit if:** the staging build reports a compression error.
+
+## D-008 | 2026-12-28 | supersedes: none
+- **Question:** Which files does Ruff skip?
+- **Decision:** `.specify` and `docs`.
+- **Reason:** A Python file from Spec Kit fails the lint rules, and newer Ruff versions
+  also format code blocks in the Markdown of the docs submodule.
+- **Rejected:** Editing files that belong to Spec Kit or to the docs repo.
+- **Affects:** `pyproject.toml`
+- **Revisit if:** the docs repo gets its own Ruff setup.
