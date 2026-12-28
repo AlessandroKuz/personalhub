@@ -18,7 +18,8 @@
 uv := "uv"
 run := uv + " run"
 manage := run + " manage.py"
-dc := "docker compose -p personalhub-prod"
+# No -p here: production must use the same project name as deploy.sh (D-017)
+dc := "docker compose"
 dc_staging := "docker compose -p personalhub-staging -f docker-compose.staging.yml"
 dc_staging_ghcr := "docker compose -p personalhub-staging-ghcr -f docker-compose.staging-ghcr.yml"
 service := "web"
@@ -180,9 +181,9 @@ ps:
 exec:
     {{ dc }} exec {{ service }} /bin/bash
 
-# Full deployment cycle: rebuild images, restart containers, migrate, compile translations
-deploy: build
-    {{ dc }} up -d
+# Deploy the latest published image (run on the server, after checking out the release)
+deploy:
+    ./deploy.sh
 
 # ── Docker Staging ─────────────────────────────────────────────────────────────
 

@@ -93,7 +93,7 @@ Editorial/minimalist aesthetic: terminal UI meets editorial prose. Two-font syst
 | `just run` | Start ASGI dev server (mirrors production) |
 | `just test` | Run full test suite |
 | `just ci` | Lint + format check + tests |
-| `just deploy` | Build + deploy production Docker stack |
+| `just deploy` | Deploy the latest published image, on the server |
 | `just staging` | Build + deploy staging stack (background) |
 | `just staging-logs` | Tail staging container logs |
 | `just reset-db` | Wipe dev SQLite (irreversible) |
