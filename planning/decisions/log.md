@@ -135,3 +135,15 @@ Technical decisions made before 2026-12-28 are in the
   unless symlinks are enabled. Two full copies, because they drift apart.
 - **Affects:** `AGENTS.md`, `CLAUDE.md`
 - **Revisit if:** every tool we use reads `AGENTS.md` directly.
+
+## D-014 | 2026-12-28 | supersedes: none
+- **Question:** The app needs about 17 seconds to start in staging. How do we speed it
+  up?
+- **Decision:** Compile the Python packages when the image is built
+  (`UV_COMPILE_BYTECODE=1`), and compile only this project's translations at startup.
+- **Reason:** Without compiled files, every startup step compiles Django again. In a
+  test with half a CPU, startup went from about 17 to 11 seconds.
+- **Rejected:** Raising staging's CPU limit, which shows how the site behaves on a small
+  server.
+- **Affects:** `Dockerfile`, `entrypoint.sh`. The image grows by about 23 MB.
+- **Revisit if:** the size of the image becomes a problem.
