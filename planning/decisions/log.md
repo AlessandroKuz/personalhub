@@ -78,3 +78,14 @@ Technical decisions made before 2026-12-28 are in the
 - **Rejected:** Editing files that belong to Spec Kit or to the docs repo.
 - **Affects:** `pyproject.toml`
 - **Revisit if:** the docs repo gets its own Ruff setup.
+
+## D-009 | 2026-12-28 | supersedes: none
+- **Question:** Do we move to Python 3.15, and do we keep supporting 3.14?
+- **Decision:** Move to 3.15 as the minimum. This changes the stack line of the
+  constitution, which becomes version 1.0.1.
+- **Reason:** Tests, lint and type checks pass on 3.15.3 on Windows and Linux, Django
+  6.1 supports it, and only one version is ever deployed.
+- **Rejected:** Allowing both versions, staying on 3.14.
+- **Affects:** `.python-version`, `pyproject.toml`, `uv.lock`, `Dockerfile`, CI, README,
+  `AGENTS.md`, the constitution
+- **Revisit if:** the Docker image or staging fails on 3.15. Neither was tested yet.

@@ -1,7 +1,7 @@
 # PersonalHub: Agent Instructions
 
 ## Project
-Django 6.0 SSR portfolio. Python 3.14, uv, just. Bootstrap 5.3 SCSS + custom CSS tokens. HTMX 2.0. 5 languages (EN/IT/ES/DE/UK). PostgreSQL prod, SQLite dev.
+Django 6.1 SSR portfolio. Python 3.15, uv, just. Bootstrap 5.3 SCSS + custom CSS tokens. HTMX 2.0. 5 languages (EN/IT/ES/DE/UK). PostgreSQL prod, SQLite dev.
 
 ## Commands
 - `just install`: uv sync
@@ -34,7 +34,7 @@ Django 6.0 SSR portfolio. Python 3.14, uv, just. Bootstrap 5.3 SCSS + custom CSS
 - Templates: Django template lang, partials prefixed `_`
 - i18n: `{% load i18n %}`, `{% trans %}`, `{% blocktrans %}`
 - URLs: `i18n_patterns`, admin at `/stratos/`
-- Ruff: py314, line-length 88, double quotes
+- Ruff: py315, line-length 88, double quotes
 - Tests: pytest, ASGI Django, `apps/*/tests/`, `asyncio_mode = auto`
 - Git: no direct pushes to `main`. Pre-commit: ruff + djhtml + uv-lock
 - Design: editorial/minimalist, DM Sans + JetBrains Mono, accent #275DAD, sharp 2px corners
