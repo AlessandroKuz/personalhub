@@ -263,6 +263,9 @@ Legend:
       page architecture decision (home = primary, others = expanded)
 - [x] `mkdocs.yml` — add `repo_url` + `repo_name` once repo is public
 - [x] Cloudflare Pages for docs.alessandrokuz.com
+- [ ] Move from MkDocs Material to Zensical, with a native `zensical.toml`
+      instead of the old `mkdocs.yml` that Zensical still supports
+      (also update the dev dependency, `just docs` recipes and Cloudflare Pages build)
 
 ---
 
