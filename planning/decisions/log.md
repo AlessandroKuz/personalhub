@@ -172,3 +172,16 @@ Technical decisions made before 2026-12-28 are in the
 - **Affects:** `.github/workflows/docker-deploy.yml`. It runs only on version tags, so the
   next release is its first real test.
 - **Revisit if:** `libsass` is replaced or publishes an arm64 package.
+
+## D-017 | 2026-12-28 | supersedes: none
+- **Question:** `just up` and `just deploy` used their own project name, so on the server
+  they start a second stack next to the live one. How do we prevent that?
+- **Decision:** Remove the separate name, so every production command uses the same stack
+  as `deploy.sh`, and let `just deploy` run `deploy.sh`.
+- **Reason:** One stack and one way to deploy. The old `just deploy` did not download the
+  published image either.
+- **Rejected:** Using the separate name in `deploy.sh` too, which would move the live site
+  to new, empty volumes.
+- **Affects:** `justfile`, README. `just down` now stops the live site when it is run on
+  the server.
+- **Revisit if:** production and another stack have to run on the same machine.
