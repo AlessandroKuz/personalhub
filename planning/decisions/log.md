@@ -159,3 +159,16 @@ Technical decisions made before 2026-12-28 are in the
 - **Affects:** `deploy.sh`. Tested with fake commands and a dry run on staging, not on
   the server.
 - **Revisit if:** the startup tasks move out of `entrypoint.sh`.
+
+## D-016 | 2026-12-28 | supersedes: none
+- **Question:** Building the arm64 image takes very long. Do we still need it, and how do
+  we speed it up?
+- **Decision:** Keep both images, and run the Docker workflow on GitHub's arm64 machines.
+- **Reason:** Production runs on arm64, and `just staging-ghcr` uses the amd64 image.
+  `libsass` has no ready-made arm64 package. Compiling it under emulation took 14 minutes
+  on a PC, while for amd64 nothing has to be compiled.
+- **Rejected:** Dropping either image. Building each one on its own machine and joining
+  them, which needs a longer workflow.
+- **Affects:** `.github/workflows/docker-deploy.yml`. It runs only on version tags, so the
+  next release is its first real test.
+- **Revisit if:** `libsass` is replaced or publishes an arm64 package.
